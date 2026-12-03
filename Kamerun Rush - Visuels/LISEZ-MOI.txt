@@ -1,0 +1,28 @@
+KAMERUN RUSH - VISUELS DU JEU
+=============================
+
+LOGO
+- logo-kamerun-rush.png ......... 1600x800, fond transparent (à poser sur n'importe quel fond)
+- logo-fond-sombre.png .......... 1600x800, logo sur fond bleu nuit
+
+ICÔNES (application, favicon, photo de profil)
+- icone-1024.png ................ 1024x1024 (stores, réseaux sociaux)
+- icone-512.png ................. 512x512
+- icone-192.png ................. 192x192 (icône d'écran d'accueil du téléphone)
+
+PROMOTION
+- banniere-1920x1080.jpg ........ bannière horizontale (Facebook, YouTube, site, présentation)
+- statut-whatsapp-1080x1920.jpg . format vertical (statut WhatsApp, story Instagram/TikTok)
+
+CAPTURES D'ÉCRAN DU JEU (1920x1080)
+- capture-yaounde-1/2/3.jpg
+- capture-douala-1/2/3.jpg
+- capture-maroua-1/2.jpg
+- capture-buea-1.jpg
+- capture-pluie-1/2.jpg
+
+Tous ces visuels sont faits à partir du jeu lui-même : vous pouvez les utiliser librement.
+
+Note : la photo de Yaoundé affichée en fond de la page d'accueil du jeu n'est pas dans ce dossier.
+Elle vient de Wikimedia Commons (auteur Kateregga1, licence CC BY-SA 4.0) : le crédit est
+affiché en bas de l'accueil et doit y rester.
