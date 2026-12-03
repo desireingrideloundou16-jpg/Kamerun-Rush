@@ -104,6 +104,7 @@ nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;heig
 .cv.in .im{transform:scale(1)}
 .cv .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,42,.05) 30%,rgba(6,20,42,.92))}
 .cv .ci{position:absolute;left:0;right:0;bottom:0;padding:30px}
+.cv .ccr{position:absolute;top:12px;right:12px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:999px;opacity:.85;z-index:2}.cv .ccr a{text-decoration:underline}
 .cv .rg{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.45);padding:5px 12px;border-radius:999px;margin-bottom:8px}
 .cv h3{font-size:clamp(36px,5vw,58px);margin:0;line-height:1;text-shadow:0 4px 16px #000}
 .cv p{color:#dfe7f5;margin:8px 0 14px;max-width:560px;font-size:17px}
@@ -222,7 +223,7 @@ footer .fl{display:flex;width:90px;height:6px;margin:0 auto 14px;border-radius:3
  <div class="ctr rv"><span class="kick">10 villes · 10 régions</span><h2>Choisis ta <em>ville</em></h2><p class="lead">Du Mont Cameroun aux baobabs de l’Extrême-Nord, chaque région a ses paysages.</p></div>
  <div class="cw rv">
   <div class="cl" id="cl"></div>
-  <div class="cv" id="cv"><div class="im" id="cim"></div><div class="sh"></div><div class="ci" id="cinf"></div></div>
+  <div class="cv" id="cv"><div class="im" id="cim"></div><div class="sh"></div><div class="ci" id="cinf"></div><div class="ccr" id="ccr"></div></div>
  </div>
 </div></section>
 
@@ -274,6 +275,7 @@ const CITIES=[
  ['Bertoua','Est','La porte de la grande forêt.',['Centre commercial','Mokolo','Nkolbikon'],['Marché de Bertoua','Hôpital régional','Gare routière'],'',['#1f5a2a','#4f9a4a']],
  ['Ebolowa','Sud','Arbres géants et routes de forêt.',['Centre-ville','Angalé','Stade'],['Marché d’Ebolowa','Stade d’Ebolowa','Hôpital régional'],'',['#1a4f26','#3f8a3a']],
  ['Buéa','Sud-Ouest','Au pied du Mont Cameroun, entre plantations de thé et brume.',['Molyko','Great Soppo','Mile 17'],['Université de Buéa','Marché Mile 17','Mont Cameroun'],'buea-1']];
+const PH=[['yaounde','Kateregga1','CC BY-SA 4.0','Views_of_Yaounde_Cameroon_02.jpg'],['douala','Batenorie','CC BY-SA 4.0','Aerial_View_-_Boulevard_de_la_liberte%27_Douala_Cameroon.jpg'],['bafoussam','PENdjeng','CC0','6._Vue_a%C3%A9rienne_de_la_ville_de_Bafoussam.jpg'],['bamenda','Amcaja','CC BY-SA 3.0','Bamenda_from_mountain_road.jpg'],['garoua','Philippe Semanaz','CC BY-SA 2.0','Marche_Garoua_Nord_Cameroon.jpg'],['maroua','Jean-Louis Heckly (1973)','CC BY-SA 4.0','Maroua-Pr%C3%A8s_du_march%C3%A9,_en_d%C3%A9cembre_1973.jpg'],['ngaoundere','Ruediger Nassauer','CC0','Street_scene_in_Ngaound%C3%A9r%C3%A9.jpg'],['bertoua','Photokadaffi','CC BY-SA 4.0','Circulation_dans_la_ville_de_Bertoua.jpg'],['ebolowa','Serieminou','CC BY-SA 4.0','Ebolowa,_Hotel_du_comice_-_Bengo_hotel.jpg'],['buea','Amcaja','CC BY-SA 3.0','Buea_from_Fako.jpg']];
 const SHOTS=[['yaounde-1','Yaoundé'],['douala-1','Douala'],['pluie-1','Sous la pluie'],['maroua-1','Maroua'],['buea-1','Buéa'],['yaounde-3','Yaoundé'],['douala-3','Douala'],['pluie-2','Averse tropicale'],['maroua-2','Maroua'],['douala-2','Douala'],['yaounde-2','Yaoundé']];
 
 /* ---------- nav, progress, reveal ---------- */
@@ -297,9 +299,10 @@ document.querySelectorAll('.ft').forEach(c=>{if(TOUCH)return;c.addEventListener(
 /* ---------- cities ---------- */
 const cl=$('cl'),cv=$('cv');
 function showCity(i){const c=CITIES[i];[...cl.children].forEach((b,j)=>b.classList.toggle('on',j===i));
- const im=$('cim');im.style.opacity=0;setTimeout(()=>{im.style.backgroundImage=c[5]?'url(assets/'+c[5]+'.jpg)':'radial-gradient(circle at 70% 30%,'+c[6][1]+',transparent 60%),linear-gradient(160deg,'+c[6][0]+',#0a1f3d)';cv.classList.remove('in');void cv.offsetWidth;cv.classList.add('in');im.style.opacity=1;},180);
+ const im=$('cim');im.style.opacity=0;setTimeout(()=>{im.style.backgroundImage='url(assets/villes/'+PH[i][0]+'.jpg)';$('ccr').innerHTML='📷 <a href="https://commons.wikimedia.org/wiki/File:'+PH[i][3]+'" target="_blank" rel="noopener">'+PH[i][1]+'</a> · Wikimedia Commons · '+PH[i][2];cv.classList.remove('in');void cv.offsetWidth;cv.classList.add('in');im.style.opacity=1;},180);
  $('cinf').innerHTML='<span class="rg">Région '+(/^[AEIOU]/.test(c[1])?'de l’':'du ')+c[1]+'</span><h3>'+c[0]+'</h3><p>'+c[2]+'</p><div class="chips">'+c[3].map(q=>'<span class="q">📍 '+q+'</span>').join('')+c[4].map(l=>'<span>'+l+'</span>').join('')+'</div>';}
 CITIES.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=c[0]+'<small>'+c[1].toUpperCase()+'</small>';b.onclick=()=>{showCity(i);ca=i;clearInterval(ct);};cl.appendChild(b);});
+PH.forEach(p=>{const im=new Image();im.src="assets/villes/"+p[0]+".jpg";});
 let ca=0,ct=setInterval(()=>{ca=(ca+1)%CITIES.length;showCity(ca);},5000);showCity(0);
 /* "Région du Centre" grammar fix for regions starting with a vowel handled above */
 

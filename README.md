@@ -27,3 +27,20 @@ Pour mettre en ligne (GitHub Pages, Netlify…), garde ces fichiers ensemble san
 ## Crédits
 
 Photo de fond de l’accueil du jeu : Yaoundé, Kateregga1 / Wikimedia Commons, licence CC BY-SA 4.0 (redimensionnée).
+
+Photos des villes sur la landing page (`assets/villes/`, redimensionnées), toutes issues de Wikimedia Commons :
+
+| Ville | Auteur | Licence |
+|---|---|---|
+| Yaoundé | Kateregga1 | CC BY-SA 4.0 |
+| Douala | Batenorie | CC BY-SA 4.0 |
+| Bafoussam | PENdjeng | CC0 |
+| Bamenda | Amcaja | CC BY-SA 3.0 |
+| Garoua | Philippe Semanaz | CC BY-SA 2.0 |
+| Maroua | Jean-Louis Heckly (photo de 1973) | CC BY-SA 4.0 |
+| Ngaoundéré | Ruediger Nassauer | CC0 |
+| Bertoua | Photokadaffi | CC BY-SA 4.0 |
+| Ebolowa | Serieminou | CC BY-SA 4.0 |
+| Buéa | Amcaja | CC BY-SA 3.0 |
+
+Le crédit de chaque photo est aussi affiché sur la landing page, avec un lien vers la page d'origine.
