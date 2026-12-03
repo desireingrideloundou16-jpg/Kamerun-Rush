@@ -542,4 +542,9 @@ buildMenu();$('mu').addEventListener('click',()=>AUD.tog());
 $('go').addEventListener('click',()=>{AUD.init();ZN=CITIES[CITY];ORD=mkOrd(ZN.length);tdir=0;stl.style.pointerEvents=SAVE.sm===0?'auto':'none';$('bl').style.display=$('br').style.display=SAVE.sm===2?'block':'none';try{if(SAVE.sm===1&&window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission();}catch(e){}reset();S='play';$('mn').style.display='none';});
 reset();requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script>
+<script>
+window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body></html>
